@@ -1,0 +1,77 @@
+[
+  {
+    "id": "VRAMWIZ.SYNC_Ride",
+    "name": "乗り物",
+    "type": "フィルタプラグイン",
+    "summary": "立ち絵に合わせてハンドルや腕を調整できる乗り物",
+    "description": "https://raw.githubusercontent.com/vramwiz/SYNC_Ride/refs/heads/main/README.md",
+    "author": "VRAMの魔術師",
+    "repoURL": "https://github.com/vramwiz/SYNC_Ride/",
+    "licenses": [
+      {
+        "type": "GPL-3.0",
+        "isCustom": false,
+        "copyrights": [
+          {
+            "years": "2026",
+            "holder": "VRAMの魔術師"
+          }
+        ],
+        "licenseBody": null
+      }
+    ],
+    "tags": [
+      "カスタムオブジェクト"
+    ],
+    "dependencies": [],
+    "images": [
+      {
+        "thumbnail": "https://raw.githubusercontent.com/vramwiz/SYNC_Ride/v1.0.0/Sample/ride-overview.png",
+        "infoImg": [
+          "https://raw.githubusercontent.com/vramwiz/SYNC_Ride/v1.0.0/Sample/ride-overview.png"
+        ]
+      }
+    ],
+    "installer": {
+      "source": {
+        "direct": null,
+        "github": {
+          "owner": "vramwiz",
+          "repo": "SYNC_Ride",
+          "pattern": "^SYNC_Ride\\.zip$"
+        }
+      },
+      "install": [
+        {
+          "action": "download"
+        },
+        {
+          "action": "extract"
+        },
+        {
+          "action": "copy",
+          "from": "{tmp}/SYNC_Ride",
+          "to": "{pluginsDir}/SYNC_Ride"
+        }
+      ],
+      "uninstall": [
+        {
+          "action": "delete",
+          "path": "{pluginsDir}/SYNC_Ride"
+        }
+      ]
+    },
+    "version": [
+      {
+        "version": "v1.0.0",
+        "release_date": "2026-12-02",
+        "file": [
+          {
+            "path": "{pluginsDir}/SYNC_Ride/SYNC_Ride.auf2",
+            "XXH3_128": "f896967a397c1287ae6adee40b4a35bc"
+          }
+        ]
+      }
+    ]
+  }
+]
