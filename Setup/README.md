@@ -9,4 +9,4 @@ Setup\make_release_zip.bat
 Setup\make_release_zip.bat -ReleaseDirectory "D:\Release\SYNC_Ride" -XxhsumPath "D:\Tools\xxhsum.exe"
 ```
 
-ZIP には `SYNC_Ride` 専用フォルダーと、AUF2、利用者向け README、ライセンス全文、共通基盤の由来を収録します。README の画像は該当タグのソースを参照します。公開時は GitHub リリースに ZIP とカタログ JSON を添付します。
+ZIP には `SYNC_Ride` 専用フォルダーと、AUF2、利用者向け README、ライセンス全文、共通基盤の由来を収録します。Sample フォルダーには README の画像と、合成用の透過 PNG 3枚を収録します。公開時は GitHub リリースに ZIP とカタログ JSON を添付します。

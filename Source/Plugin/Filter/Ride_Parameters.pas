@@ -20,15 +20,13 @@ uses
   System.Math, AviUtl2FilterTypes, PluginFilterTable;
 
 type
-  TRideGroup = (rgBasic, rgHandlebar, rgArms, rgHelmet, rgLight, rgColors);
+  TRideGroup = (rgBasic, rgHandlebar, rgArms, rgLight, rgColors);
 
 var
-  KindItem, SleeveItem, HelmetItem: TFILTER_ITEM_SELECT;
+  KindItem: TFILTER_ITEM_SELECT;
   KindOptions: array[0..Ord(High(TRideKind)) + 1] of TFILTER_ITEM_SELECT_ITEM;
-  SleeveOptions: array[0..Ord(High(TSleeveKind)) + 1] of TFILTER_ITEM_SELECT_ITEM;
-  HelmetOptions: array[0..Ord(High(THelmetKind)) + 1] of TFILTER_ITEM_SELECT_ITEM;
   ArmsItem, LightItem: TFILTER_ITEM_CHECK;
-  SkinItem, SleeveColorItem, BodyItem, TrimItem, GripItem, LightColorItem: TFILTER_ITEM_COLOR;
+  SkinItem, BodyItem, TrimItem, GripItem, LightColorItem: TFILTER_ITEM_COLOR;
   TrackItems: array[TRideTrack] of TFILTER_ITEM_TRACK;
   Groups, GroupEnds: array[TRideGroup] of TFILTER_ITEM_GROUP;
 
@@ -79,19 +77,13 @@ begin
   AddGroup(GroupEnds[rgHandlebar], '', 0);
 
   AddGroup(Groups[rgArms], '手・腕', 0);
-  RegisterSelect(SleeveItem, '腕の種類', SleeveNames, SleeveOptions);
   RegisterColor(SkinItem, '手・肌の色', DefaultSkin);
-  RegisterColor(SleeveColorItem, '袖の色', DefaultSleeve);
-  RegisterTracks(rtArmX, rtArmY);
+  RegisterTracks(rtArmX, rtHandScale);
   AddGroup(GroupEnds[rgArms], '', 0);
-
-  AddGroup(Groups[rgHelmet], 'ヘルメット', 0);
-  RegisterSelect(HelmetItem, 'ヘルメット種類', HelmetNames, HelmetOptions);
-  RegisterTracks(rtHelmetX, rtHelmetScale);
-  AddGroup(GroupEnds[rgHelmet], '', 0);
 
   AddGroup(Groups[rgLight], 'ライト', 0);
   AddCheck(LightItem, 'ライト点灯', 0);
+  RegisterTracks(rtLightBrightness, rtLightBrightness);
   AddGroup(GroupEnds[rgLight], '', 0);
 
   AddGroup(Groups[rgColors], '色設定', 0);
@@ -107,12 +99,9 @@ var
   Track: TRideTrack;
 begin
   Settings.Kind := TRideKind(EnsureRange(KindItem.Value, 0, Ord(High(TRideKind))));
-  Settings.Sleeve := TSleeveKind(EnsureRange(SleeveItem.Value, 0, Ord(High(TSleeveKind))));
-  Settings.Helmet := THelmetKind(EnsureRange(HelmetItem.Value, 0, Ord(High(THelmetKind))));
   Settings.ShowArms := ArmsItem.Value <> 0;
   Settings.LightOn := LightItem.Value <> 0;
   Settings.Skin := ReadColor(SkinItem);
-  Settings.SleeveColor := ReadColor(SleeveColorItem);
   Settings.Body := ReadColor(BodyItem);
   Settings.Trim := ReadColor(TrimItem);
   Settings.Grip := ReadColor(GripItem);

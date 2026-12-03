@@ -32,8 +32,6 @@ $tempBase = Join-Path $PSScriptRoot ('.release-' + [guid]::NewGuid().ToString('N
 $tempPlugin = "$tempBase-plugin.tmp"
 $tempZip = "$tempBase-zip.tmp"
 $tempCatalog = "$tempBase-catalog.tmp"
-$tempNotices = "$tempBase-notices.tmp"
-$tempReadme = "$tempBase-readme.tmp"
 $catalogBackup = "$tempBase-previous-catalog.tmp"
 
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -92,19 +90,18 @@ try {
     }
     $hash = $Matches[1].ToLowerInvariant()
 
+    # README の相対リンクは ZIP 内でも開ける。Sample は配布する画像だけを列挙する。
     $packageFiles = [ordered]@{
         $pluginName = $tempPlugin
-        'README.md' = $tempReadme
+        'README.md' = Join-Path $projectDir 'README.md'
         'LICENSE' = Join-Path $projectDir 'LICENSE'
-        'COMPONENT_NOTICES.md' = $tempNotices
+        'COMPONENT_NOTICES.md' = Join-Path $projectDir 'COMPONENT_NOTICES.md'
     }
-    # 開発用と配布用で同じライセンス配置を使用する。
-    $notices = [IO.File]::ReadAllText((Join-Path $projectDir 'COMPONENT_NOTICES.md'))
-    [IO.File]::WriteAllText($tempNotices, $notices, [Text.UTF8Encoding]::new($false))
-    # ルートREADMEを配布用にも使用する。画像はソース公開先を参照し、ZIP内の不足リンクを避ける。
-    $readme = [IO.File]::ReadAllText((Join-Path $projectDir 'README.md'))
-    $readme = $readme.Replace('](Sample/', "](https://raw.githubusercontent.com/vramwiz/$packageName/$($version.version)/Sample/")
-    [IO.File]::WriteAllText($tempReadme, $readme, [Text.UTF8Encoding]::new($false))
+    $sampleImages = 'ride-overview.png', 'ride-light-brightness.png', 'ride-doll-3-head-front.png',
+        'ride-doll-5-head-left.png', 'ride-doll-7-head-upper-right.png'
+    foreach ($image in $sampleImages) {
+        $packageFiles["Sample/$image"] = Join-Path $projectDir "Sample/$image"
+    }
     foreach ($file in $packageFiles.Values) {
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Package file not found: $file" }
     }
@@ -148,7 +145,7 @@ try {
 finally {
     if ($ownsLock) { $lock.ReleaseMutex() }
     $lock.Dispose()
-    foreach ($tempPath in @($tempPlugin, $tempZip, $tempCatalog, $tempNotices, $tempReadme)) {
+    foreach ($tempPath in @($tempPlugin, $tempZip, $tempCatalog)) {
         [IO.File]::Delete($tempPath)
     }
 }

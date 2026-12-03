@@ -11,7 +11,6 @@ uses
   PluginFilterTable in 'Source\Lib\FilterTable\PluginFilterTable.pas',
   Ride_Settings in 'Source\Common\Ride_Settings.pas',
   Ride_Raster in 'Source\Common\Ride_Raster.pas',
-  Ride_Helmet in 'Source\Common\Ride_Helmet.pas',
   Ride_Renderer in 'Source\Common\Ride_Renderer.pas',
   Ride_Parameters in 'Source\Plugin\Filter\Ride_Parameters.pas',
   SYNC_Ride_FilterPlugin in 'Source\Plugin\Filter\SYNC_Ride_FilterPlugin.pas';

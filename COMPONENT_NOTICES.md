@@ -8,6 +8,6 @@
 - SYNC_AquaFX、SYNC_ParticleFX、SYNC_Mine、SYNC_PhotoShot、SYNC_Nicomea は SYNC_WeatherFX のプロジェクトまたは共通基盤の継承元です。
 - Syncroh2、SYNC_Lyrics はフィルターテーブル登録処理の元となったプロジェクトです。
 
-本体は Delphi RTL を使用し、輪郭やパーツはコードで描画します。
+本体は Delphi RTL を使用し、輪郭やパーツはコードで描画します。正面に向いた光の表現の参考に SYNC_WarningLight を参照しました。配布 ZIP の文書と Sample フォルダーの画像にも GPL-3.0-only を適用します。
 
-配布物に対応するソースコードは [GitHub のリリースタグ](https://github.com/vramwiz/SYNC_Ride/tags) から取得できます。
+配布物に対応するソースコードは [v1.0.0 のソース](https://github.com/vramwiz/SYNC_Ride/tree/v1.0.0) から取得できます。

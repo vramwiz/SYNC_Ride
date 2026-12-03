@@ -28,7 +28,8 @@
       {
         "thumbnail": "https://raw.githubusercontent.com/vramwiz/SYNC_Ride/v1.0.0/Sample/ride-overview.png",
         "infoImg": [
-          "https://raw.githubusercontent.com/vramwiz/SYNC_Ride/v1.0.0/Sample/ride-overview.png"
+          "https://raw.githubusercontent.com/vramwiz/SYNC_Ride/v1.0.0/Sample/ride-overview.png",
+          "https://raw.githubusercontent.com/vramwiz/SYNC_Ride/v1.0.0/Sample/ride-light-brightness.png"
         ]
       }
     ],
@@ -64,11 +65,11 @@
     "version": [
       {
         "version": "v1.0.0",
-        "release_date": "2026-12-02",
+        "release_date": "2026-12-03",
         "file": [
           {
             "path": "{pluginsDir}/SYNC_Ride/SYNC_Ride.auf2",
-            "XXH3_128": "f896967a397c1287ae6adee40b4a35bc"
+            "XXH3_128": "6766d85b970ac99162879cbdfb0afc6f"
           }
         ]
       }
