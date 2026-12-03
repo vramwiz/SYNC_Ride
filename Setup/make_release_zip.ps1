@@ -90,16 +90,15 @@ try {
     }
     $hash = $Matches[1].ToLowerInvariant()
 
-    # README の相対リンクは ZIP 内でも開ける。Sample は配布する画像だけを列挙する。
+    # README の相対リンク先に対応する画像だけを収録する。
     $packageFiles = [ordered]@{
         $pluginName = $tempPlugin
         'README.md' = Join-Path $projectDir 'README.md'
         'LICENSE' = Join-Path $projectDir 'LICENSE'
         'COMPONENT_NOTICES.md' = Join-Path $projectDir 'COMPONENT_NOTICES.md'
     }
-    $sampleImages = 'ride-overview.png', 'ride-light-brightness.png', 'ride-doll-3-head-front.png',
-        'ride-doll-5-head-left.png', 'ride-doll-7-head-upper-right.png'
-    foreach ($image in $sampleImages) {
+    $readmeImages = 'ride-overview.png', 'ride-light-brightness.png'
+    foreach ($image in $readmeImages) {
         $packageFiles["Sample/$image"] = Join-Path $projectDir "Sample/$image"
     }
     foreach ($file in $packageFiles.Values) {

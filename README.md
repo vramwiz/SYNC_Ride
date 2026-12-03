@@ -29,12 +29,8 @@
 
 「色設定」では本体・補助部品・グリップ・ライトの色を変更できます。
 
-## サンプル
-
-`Sample` フォルダーには、重ね合わせに使える3頭身・5頭身・7頭身の透過 PNG を同梱しています。
-
 ## ライセンス
 
 Copyright © 2026 VRAMの魔術師
 
-本体、ソースコード、および同梱の文書・サンプルは GNU General Public License v3.0 only（GPL-3.0-only）です。[ライセンス全文](LICENSE) · [共通基盤の由来](COMPONENT_NOTICES.md) · [v1.0.0 対応ソース](https://github.com/vramwiz/SYNC_Ride/tree/v1.0.0)
+本体、ソースコード、文書および説明画像は GNU General Public License v3.0 only（GPL-3.0-only）です。[ライセンス全文](LICENSE) · [共通基盤の由来](COMPONENT_NOTICES.md) · [v1.0.0 対応ソース](https://github.com/vramwiz/SYNC_Ride/tree/v1.0.0)

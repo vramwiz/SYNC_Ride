@@ -88,7 +88,7 @@ cmd /c 'call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat" && 
 ## Setup
 
 - 乗り物用の配布設定と初回リリースは v1.0.0。カタログは `Setup/SYNC_Ride.catalog.json`。
-- `Setup\make_release_zip.bat` で本体・README・ライセンス情報・サンプル画像を `Setup/SYNC_Ride.zip` にまとめ、ZIP 内の本体の XXH3-128 をカタログへ記録する。画像はリリースタグの `Sample` を参照する。
+- `Setup\make_release_zip.bat` で本体・README・ライセンス情報・説明画像を `Setup/SYNC_Ride.zip` にまとめ、ZIP 内の本体の XXH3-128 をカタログへ記録する。
 - GitHub リリースには ZIP とカタログ JSON を添付する。作成方法と xxhsum の配置は [Setup/README.md](Setup/README.md) を参照する。
 
 ## AviUtl2カタログ登録時の共通ルール
