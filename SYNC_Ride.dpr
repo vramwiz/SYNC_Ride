@@ -10,7 +10,8 @@ uses
   AviUtl2FilterTypes in 'Source\Lib\AviUtl2FilterTypes.pas',
   PluginFilterTable in 'Source\Lib\FilterTable\PluginFilterTable.pas',
   Ride_Settings in 'Source\Common\Ride_Settings.pas',
-  Ride_Raster in 'Source\Common\Ride_Raster.pas',
+  Ride_Mesh in 'Source\Common\Ride_Mesh.pas',
+  Ride_Grip in 'Source\Common\Ride_Grip.pas',
   Ride_Renderer in 'Source\Common\Ride_Renderer.pas',
   Ride_Parameters in 'Source\Plugin\Filter\Ride_Parameters.pas',
   SYNC_Ride_FilterPlugin in 'Source\Plugin\Filter\SYNC_Ride_FilterPlugin.pas';

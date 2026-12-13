@@ -70,6 +70,7 @@ begin
   RegisterSelect(KindItem, '種類', RideNames, KindOptions);
   AddCheck(ArmsItem, '手・腕表示', 1);
   RegisterTracks(rtHandMotion, rtHandMotion);
+  RegisterTracks(rtRideScale, rtRideScale);
   AddGroup(GroupEnds[rgBasic], '', 0);
 
   AddGroup(Groups[rgHandlebar], 'ハンドル', 1);
@@ -78,7 +79,9 @@ begin
 
   AddGroup(Groups[rgArms], '手・腕', 0);
   RegisterColor(SkinItem, '手・肌の色', DefaultSkin);
-  RegisterTracks(rtArmX, rtHandScale);
+  RegisterTracks(rtArmX, rtArmY);
+  RegisterTracks(rtArmZ, rtArmZ);
+  RegisterTracks(rtHandScale, rtHandScale);
   AddGroup(GroupEnds[rgArms], '', 0);
 
   AddGroup(Groups[rgLight], 'ライト', 0);
@@ -98,6 +101,7 @@ procedure ReadRideSettings(out Settings: TRideSettings);
 var
   Track: TRideTrack;
 begin
+  Settings := Default(TRideSettings);
   Settings.Kind := TRideKind(EnsureRange(KindItem.Value, 0, Ord(High(TRideKind))));
   Settings.ShowArms := ArmsItem.Value <> 0;
   Settings.LightOn := LightItem.Value <> 0;

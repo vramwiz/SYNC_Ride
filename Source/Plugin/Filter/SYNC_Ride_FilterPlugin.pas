@@ -2,7 +2,7 @@
 
 // Copyright (c) 2026 VRAMの魔術師
 // SPDX-License-Identifier: GPL-3.0-only
-// メディアオブジェクト「乗り物」の登録とフレーム画像の出力。
+// メディアオブジェクト「乗り物」の登録と3Dメッシュの描画。
 
 interface
 
@@ -19,10 +19,10 @@ implementation
 
 uses
   System.SysUtils, System.SyncObjs, Winapi.Windows, PluginFilterTable,
-  Ride_Parameters, Ride_Raster, Ride_Renderer, Ride_Settings;
+  Ride_Parameters, Ride_Renderer, Ride_Settings;
 
 const
-  PluginInformation = '乗り物 / SYNC_Ride v1.0.0'#13#10
+  PluginInformation = '乗り物 / SYNC_Ride v1.0.1'#13#10
     + 'Copyright (c) 2026 VRAMの魔術師'#13#10
     + 'GNU General Public License v3.0 only (GPL-3.0-only)';
 
@@ -34,7 +34,7 @@ type
   public
     constructor Create;
     destructor Destroy; override;
-    // Video をコールバック中だけ借用し、インスタンスの RGBA をホスト画像へ転送する。
+    // Video をコールバック中だけ借用し、ホストの描画先へ三角形を送る。
     procedure Render(Video: PFILTER_PROC_VIDEO);
   end;
 
@@ -62,8 +62,7 @@ begin
   FLock.Acquire;
   try
     ReadRideSettings(Settings);
-    Video^.SetImageData(FRenderer.Render(Settings, Video^.Object_^.Time),
-      RIDE_IMAGE_WIDTH, RIDE_IMAGE_HEIGHT);
+    FRenderer.Render(Video, Settings);
   finally
     FLock.Release;
   end;
@@ -89,15 +88,14 @@ begin
   end;
 end;
 
-// 初期画像の転送成功時は 1。呼び出しが無効な場合や描画に失敗した場合は 0。
+// DrawPoly で直接描画するため、標準画像の追加描画を行わないよう 0 を返す。
 function RideProcVideo(Video: PFILTER_PROC_VIDEO): Byte; cdecl;
 begin
   Result := 0;
   if (Video = nil) or (Video^.Object_ = nil) or (Video^.UserData = nil) or
-    not Assigned(Video^.SetImageData) then Exit;
+    not Assigned(Video^.SetImageData) or not Assigned(Video^.DrawPoly) then Exit;
   try
     TRideSession(Video^.UserData).Render(Video);
-    Result := 1;
   except
     on E: Exception do OutputDebugString(PWideChar('SYNC_Ride render: ' + E.Message));
   end;

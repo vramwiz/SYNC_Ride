@@ -10,4 +10,4 @@
 
 本体は Delphi RTL を使用し、輪郭やパーツはコードで描画します。正面に向いた光の表現の参考に SYNC_WarningLight を参照しました。配布 ZIP の文書と README の説明画像にも GPL-3.0-only を適用します。
 
-配布物に対応するソースコードは [v1.0.0 のソース](https://github.com/vramwiz/SYNC_Ride/tree/v1.0.0) から取得できます。
+配布物に対応するソースコードは [v1.0.1 のソース](https://github.com/vramwiz/SYNC_Ride/tree/v1.0.1) から取得できます。

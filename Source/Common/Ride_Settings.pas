@@ -10,7 +10,7 @@ type
   TRideKind = (rkCityBike, rkRoadBike, rkMountainBike, rkScooter, rkSportScooter,
     rkNakedBike, rkKickboard, rkElectricKickboard, rkChildBike, rkRetroBike);
   TRideTrack = (rtHandMotion, rtGripWidth, rtGripHeight, rtGripX, rtArmX,
-    rtArmY, rtHandScale, rtLightBrightness);
+    rtArmY, rtHandScale, rtLightBrightness, rtRideScale, rtArmZ);
 
   TRideTrackSpec = record
     Name: PWideChar;
@@ -36,7 +36,9 @@ const
     (Name: '腕の相対X';      Initial: 0;    MinValue: -70;  MaxValue: 160; Step: 1),
     (Name: '腕の相対Y';      Initial: 32;   MinValue: -190; MaxValue: 800; Step: 1),
     (Name: '手の大きさ';     Initial: 100;  MinValue: 50;   MaxValue: 200; Step: 1),
-    (Name: 'ライトの明るさ'; Initial: 100;  MinValue: 0;    MaxValue: 200; Step: 1)
+    (Name: 'ライトの明るさ'; Initial: 100;  MinValue: 0;    MaxValue: 200; Step: 1),
+    (Name: '乗り物の拡大率'; Initial: 100;  MinValue: 10;   MaxValue: 200; Step: 1),
+    (Name: '腕の相対Z';      Initial: 0;    MinValue: -180; MaxValue: 250; Step: 1)
   );
 
   DefaultSkin = $F3BE9F;

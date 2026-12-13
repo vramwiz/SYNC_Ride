@@ -72,6 +72,16 @@
             "XXH3_128": "6766d85b970ac99162879cbdfb0afc6f"
           }
         ]
+      },
+      {
+        "version": "v1.0.1",
+        "release_date": "2026-12-13",
+        "file": [
+          {
+            "path": "{pluginsDir}/SYNC_Ride/SYNC_Ride.auf2",
+            "XXH3_128": "15d35ec532467c00419861b0d37412c4"
+          }
+        ]
       }
     ]
   }

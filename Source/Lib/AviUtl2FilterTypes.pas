@@ -110,6 +110,11 @@ type
   end;
   PPIXEL_RGBA = ^TPIXEL_RGBA;
 
+  // SDK の VERTEX_COLOR。座標3成分と乗算済み RGBA4成分を単精度で渡す。
+  TVertexColor = record
+    X, Y, Z, R, G, B, A: Single;
+  end;
+
   TFILTER_PROC_VIDEO_GET_TEX2D = function: Pointer; cdecl;
   POBJECT_IMAGE_PARAM = ^TOBJECT_IMAGE_PARAM;
   TOBJECT_IMAGE_PARAM = record
@@ -126,9 +131,15 @@ type
     // SDK 2026/10/10: userdataまでの全ポインタを同じ順序で保持する。
     Edit: PEDIT_SECTION;
     Param: POBJECT_IMAGE_PARAM;
-    GetOutputImageParam, GetImageObject, DrawImage, DrawPoly,
-      SetDefaultAnchor, SetBlendMode, SetMaterialShine, SetSamplerMode,
-      SetCullingState, SetBillboardMode, CreateImageResource,
+    GetOutputImageParam: function(Obj: OBJECT_HANDLE; Offset: Double;
+      Output: POBJECT_IMAGE_PARAM; Size: Integer): Boolean; cdecl;
+    GetImageObject, DrawImage: Pointer;
+    DrawPoly: function(VertexType: Integer; Vertices: Pointer; Count: Integer;
+      Resource: LPCWSTR): Boolean; cdecl;
+    SetDefaultAnchor: procedure(Width, Height: Integer); cdecl;
+    SetBlendMode, SetMaterialShine, SetSamplerMode: Pointer;
+    SetCullingState: procedure(Culling: Boolean); cdecl;
+    SetBillboardMode, CreateImageResource,
       GetImageResourceTexture2D, CopyImageResource, ClearImageResource,
       DrawImageToResource, DrawPolyToResource, ExecPixelshaderFile,
       ExecComputeshaderFile, GetBlendState, GetSamplerState,
@@ -243,6 +254,8 @@ type
 
 const
   OBJECT_FLAG_FILTER_OBJECT = 1;
+  OBJECT_FLAG_CAMERA_TARGET = 4;
+  VERTEX_TRIANGLE_COLOR = 1;
   FILTER_FLAG_VIDEO = 1;
   FILTER_FLAG_INPUT = 4; // 公式SDK: メディアオブジェクトの初期画像を生成する。
   FILTER_FLAG_FILTER = 8;
